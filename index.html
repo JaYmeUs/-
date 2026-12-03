@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>芳霖茶緣 Fanglin Tea Fate｜一杯茶，一世緣・台灣高山茶園直送</title>
+    <style>
+        /* =========================================================
+           1. 內建完整 CSS 樣式（不依賴外部 CDN，iOS/LINE 離線秒開）
+           ========================================================= */
+        :root {
+            --tea-primary: #1F5E5B;
+            --tea-dark: #143D3B;
+            --tea-light: #EBF3F2;
+            --tea-paper: #F9F8F4;
+            --tea-gold: #C59B27;
+            --tea-gold-light: #FDF8EB;
+            --tea-earth: #6B5B45;
+            --tea-line: #06C755;
+            --text-main: #1A2E2D;
+            --text-muted: #526665;
+            --border-soft: rgba(31, 94, 91, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--tea-paper);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif-title {
+            font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 雲霧與茶葉動態 */
+        @keyframes mistDrift {
+            0% { transform: translateX(-3%) translateY(0); }
+            50% { transform: translateX(3%) translateY(-5px); }
+            100% { transform: translateX(-3%) translateY(0); }
+        }
+        @keyframes mistDriftRev {
+            0% { transform: translateX(4%) translateY(0); }
+            50% { transform: translateX(-4%) translateY(4px); }
+            100% { transform: translateX(4%) translateY(0); }
+        }
+        @keyframes leafFall {
+            0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.45; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(104vh) translateX(45px) rotate(320deg); opacity: 0; }
+        }
+        .tea-leaf-particle {
+            position: fixed;
+            top: -8%;
+            pointer-events: none;
+            z-index: 3;
+            animation: leafFall linear infinite;
+        }
+
+        /* =========================================================
+           2. 頂部固定導覽列 (Header)
+           ========================================================= */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 40;
+            background: rgba(249, 248, 244, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+            border: 1.5px solid rgba(31, 94, 91, 0.25);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+
+        .brand-text-main {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--tea-dark);
+            line-height: 1.1;
+        }
+
+        .brand-text-sub {
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            color: var(--tea-primary);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 26px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--tea-dark);
+        }
+        .desktop-nav a:hover {
+            color: var(--tea-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-line-outline {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--tea-primary);
+            color: var(--tea-primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .btn-cart-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: var(--tea-primary);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(31, 94, 91, 0.22);
+        }
+
+        .cart-badge {
+            background: var(--tea-gold);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .mobile-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            color: var(--tea-dark);
+            background: rgba(31, 94, 91, 0.08);
+        }
+
+        .mobile-drawer-nav {
+            background: var(--tea-paper);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 12px 20px 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .mobile-drawer-nav a {
+            display: block;
+            padding: 11px 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--tea-dark);
+            border-bottom: 1px solid rgba(31, 94, 91, 0.08);
+        }
+
+        @media (min-width: 860px) {
+            .desktop-nav { display: flex; }
+            .btn-line-outline { display: inline-flex; }
+            .mobile-menu-toggle { display: none; }
+        }
+
+        /* =========================================================
+           3. HERO 主視覺：動態山嵐茶園
+           ========================================================= */
+        .hero-section {
+            position: relative;
+            padding: 104px 18px 68px;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, #D9E8E6 0%, #EDF4F2 55%, #F9F8F4 100%);
+        }
+
+        .hero-bg-layers {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero-svg-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: block;
+        }
+
+        .hero-mist-1 {
+            position: absolute;
+            bottom: 65px;
+            left: -5%;
+            width: 110%;
+            height: 110px;
+            animation: mistDrift 16s ease-in-out infinite;
+        }
+
+        .hero-mist-2 {
+            position: absolute;
+            bottom: 24px;
+            left: -5%;
+            width: 110%;
+            height: 90px;
+            animation: mistDriftRev 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(31, 94, 91, 0.2);
+            color: var(--tea-primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--tea-dark);
+            letter-spacing: 0.08em;
+            line-height: 1.28;
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            color: var(--tea-primary);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .hero-desc {
+            font-size: 0.96rem;
+            color: #2C4443;
+            max-width: 600px;
+            margin: 0 auto 28px;
+            line-height: 1.75;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .btn-primary-lg {
+            display: block;
+            width: 100%;
+            padding: 14px 26px;
+            border-radius: 999px;
+            background: var(--tea-primary);
+            color: #fff;
+            font-size: 0.96rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(31, 94, 91, 0.24);
+            transition: background 0.2s;
+        }
+        .btn-primary-lg:hover { background: var(--tea-dark); }
+
+        .btn-secondary-lg {
+            display: block;
+            width: 100%;
+            padding: 13px 26px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(31, 94, 91, 0.3);
+            color: var(--tea-dark);
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 38px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(31, 94, 91, 0.14);
+        }
+
+        .trust-card {
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 16px;
+            padding: 12px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .trust-num {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--tea-primary);
+        }
+
+        .trust-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title { font-size: 3.4rem; }
+            .hero-cta-group { flex-direction: row; max-width: 500px; }
+            .trust-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        }
+
+        /* =========================================================
+           4. 通用區塊標題與排版
+           ========================================================= */
+        .section-pad {
+            padding: 64px 0;
+        }
+
+        .section-eyebrow {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--tea-gold);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .section-heading {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--tea-dark);
+            line-height: 1.3;
+        }
+
+        .section-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.65;
+        }
+
+        @media (min-width: 768px) {
+            .section-pad { padding: 84px 0; }
+            .section-heading { font-size: 2.25rem; }
+        }
+
+        /* =========================================================
+           5. 茶園溯源與四大山頭
+           ========================================================= */
+        .story-layout {
+            display: grid;
+            gap: 28px;
+        }
+
+        .story-banner-card {
+            background: linear-gradient(145deg, var(--tea-primary), var(--tea-dark));
+            color: #fff;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 28px rgba(20, 61, 59, 0.16);
+        }
+
+        .story-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            color: #F4D27A;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
+        }
+
+        .story-quote {
+            font-size: 1.38rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .story-body {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.88);
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .story-check-list {
+            border-top: 1px solid rgba(255,255,255,0.16);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.84rem;
+        }
+
+        .terroir-grid {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .terroir-card {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .terroir-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .terroir-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--tea-dark);
+        }
+
+        .altitude-badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--tea-light);
+            color: var(--tea-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .terroir-meta {
+            font-size: 0.76rem;
+            color: var(--tea-earth);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .terroir-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        @media (min-width: 768px) {
+            .terroir-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 960px) {
+            .story-layout { grid-template-columns: 5fr 7fr; align-items: center; gap: 36px; }
+        }
+
+        /* =========================================================
+           6. 嚴選高山茶品目錄
+           ========================================================= */
+        .catalog-section {
+            background: #fff;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .filter-bar {
+            background: var(--tea-paper);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 14px;
+            margin: 28px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .region-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: #fff;
+            color: var(--tea-dark);
+            border: 1px solid rgba(31, 94, 91, 0.15);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--tea-primary);
+            color: #fff;
+            border-color: var(--tea-primary);
+        }
+
+        .roast-select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .roast-select {
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(31, 94, 91, 0.25);
+            background: #fff;
+            color: var(--tea-dark);
+            font-size: 0.84rem;
+        }
+
+        .tea-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .tea-card {
+            background: var(--tea-paper);
+            border: 1px solid var(--border-soft);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .tea-card-banner {
+            position: relative;
+            background: linear-gradient(135deg, #236864, var(--tea-dark));
+            color: #fff;
+            padding: 16px 18px;
+            min-height: 122px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tea-card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+        }
+
+        .tea-badge {
+            background: var(--tea-gold);
+            color: #fff;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .tea-subregion {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.78);
+            margin-top: 10px;
+        }
+
+        .tea-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-top: 2px;
+            letter-spacing: 0.03em;
+        }
+
+        .tea-card-body {
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tea-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tea-tag-chip {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid rgba(31, 94, 91, 0.15);
+            color: var(--tea-dark);
+        }
+
+        .tea-desc {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .tea-aroma {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--tea-primary);
+        }
+
+        .tea-card-footer {
+            padding: 12px 18px 18px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .tea-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .tea-spec {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .tea-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--tea-dark);
+        }
+
+        .tea-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-card-outline {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(31, 94, 91, 0.3);
+            color: var(--tea-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #fff;
+        }
+
+        .btn-card-solid {
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: var(--tea-primary);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (min-width: 640px) {
+            .tea-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 980px) {
+            .filter-bar { flex-direction: row; justify-content: space-between; align-items: center; }
+            .tea-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* =========================================================
+           7. 職人泡茶互動計時器
+           ========================================================= */
+        .brew-box {
+            background: linear-gradient(145deg, var(--tea-dark), var(--tea-primary));
+            border-radius: 26px;
+            padding: 26px 20px;
+            color: #fff;
+            box-shadow: 0 14px 30px rgba(20, 61, 59, 0.2);
+            display: grid;
+            gap: 26px;
+        }
+
+        .brew-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .brew-tab {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .brew-tab.active {
+            background: var(--tea-gold);
+        }
+
+        .brew-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .brew-spec-item {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .brew-spec-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .brew-spec-val {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #F4D27A;
+            margin-top: 4px;
+        }
+
+        .brew-tip-box {
+            background: rgba(0,0,0,0.22);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.86);
+            line-height: 1.6;
+        }
+
+        .timer-panel {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 22px;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        .infusion-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0 20px;
+        }
+
+        .infusion-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
+
+        .infusion-btn.active {
+            background: #fff;
+            color: var(--tea-dark);
+        }
+
+        .timer-circle {
+            width: 176px;
+            height: 176px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid rgba(197, 155, 39, 0.55);
+            background: rgba(20, 61, 59, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-digits {
+            font-size: 2.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            margin: 4px 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-timer-start {
+            padding: 11px 24px;
+            border-radius: 999px;
+            background: var(--tea-gold);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .btn-timer-reset {
+            padding: 11px 22px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        @media (min-width: 900px) {
+            .brew-box { grid-template-columns: 1fr 1fr; padding: 42px; align-items: center; }
+        }
+
+        /* =========================================================
+           8. 企業福委會 B2B 方案與詢價單
+           ========================================================= */
+        .b2b-grid {
+            display: grid;
+            gap: 18px;
+            margin: 30px 0 42px;
+        }
+
+        .b2b-card {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .b2b-card.featured {
+            border: 2px solid var(--tea-gold);
+            box-shadow: 0 10px 26px rgba(197, 155, 39, 0.14);
+        }
+
+        .b2b-hot-tag {
+            position: absolute;
+            top: -12px;
+            right: 18px;
+            background: var(--tea-gold);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        .b2b-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .b2b-tier {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--tea-light);
+            color: var(--tea-primary);
+        }
+
+        .b2b-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--tea-dark);
+        }
+
+        .b2b-list {
+            list-style: none;
+            margin: 14px 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .b2b-form-card {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 24px 20px;
+            max-width: 820px;
+            margin: 0 auto;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--tea-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid #D5DFDE;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background: #fff;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--tea-primary);
+        }
+
+        .b2b-result-box {
+            margin-top: 18px;
+            background: var(--tea-light);
+            border: 1px solid rgba(31, 94, 91, 0.22);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .b2b-pre {
+            white-space: pre-wrap;
+            font-family: inherit;
+            font-size: 0.84rem;
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            color: var(--text-main);
+            border: 1px solid rgba(31, 94, 91, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .b2b-grid { grid-template-columns: repeat(3, 1fr); }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-span-2 { grid-column: span 2; }
+            .b2b-form-card { padding: 34px; }
+        }
+
+        /* =========================================================
+           9. 鶯歌門市 & LINE CRM 數位會員卡
+           ========================================================= */
+        .store-crm-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .store-card {
+            background: var(--tea-paper);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .store-info-item {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+        }
+
+        .store-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(31, 94, 91, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .crm-card-box {
+            background: linear-gradient(155deg, #E8F8EE, #F4F9F8);
+            border: 1px solid rgba(6, 199, 85, 0.32);
+            border-radius: 24px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .vip-pass {
+            background: linear-gradient(135deg, var(--tea-dark), var(--tea-primary));
+            color: #fff;
+            border-radius: 18px;
+            padding: 18px;
+            margin: 18px 0;
+            box-shadow: 0 8px 20px rgba(20, 61, 59, 0.18);
+        }
+
+        .btn-line-solid {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 14px;
+            background: var(--tea-line);
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(6, 199, 85, 0.25);
+        }
+
+        @media (min-width: 900px) {
+            .store-crm-grid { grid-template-columns: 7fr 5fr; }
+        }
+
+        /* =========================================================
+           10. 頁尾與懸浮按鈕、Modal、Drawer
+           ========================================================= */
+        .site-footer {
+            background: var(--tea-dark);
+            color: rgba(255,255,255,0.82);
+            padding: 40px 18px 86px;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            font-size: 0.82rem;
+        }
+
+        .floating-dock {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 38;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fab-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0,0,0,0.52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: #fff;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px 20px;
+            position: relative;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.24);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #F1F4F4;
+            color: #444;
+            font-weight: 700;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .drawer-panel {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 76px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            background: var(--tea-dark);
+            color: #fff;
+            font-size: 0.82rem;
+            padding: 10px 20px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 飄落茶葉粒子 -->
+    <div id="leaf-container" aria-hidden="true"></div>
+
+    <!-- 頂部固定導覽列 -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#hero" class="brand-link">
+                <img src="data:image/png;base64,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" alt="芳霖茶緣 Logo" class="brand-logo">
+                <div>
+                    <div class="serif-title brand-text-main">芳霖茶緣</div>
+                    <div class="brand-text-sub">一杯茶 · 一世緣</div>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#story">茶園溯源</a>
+                <a href="#catalog">高山茶品</a>
+                <a href="#brewing">職人泡茶</a>
+                <a href="#b2b">企業福委採購</a>
+                <a href="#store">鶯歌老街門市</a>
+            </nav>
+
+            <div class="header-actions">
+                <button onclick="openLineModal()" class="btn-line-outline">
+                    <span style="width:8px;height:8px;border-radius:50%;background:#06C755;display:inline-block;"></span>
+                    LINE 茶友卡
+                </button>
+                <button onclick="toggleCartDrawer()" class="btn-cart-pill">
+                    <span>選茶清單</span>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="mobile-menu-toggle" aria-label="開啟選單">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="mobile-drawer-nav hidden">
+            <a href="#story" onclick="toggleMobileMenu()">茶園溯源・四大山頭</a>
+            <a href="#catalog" onclick="toggleMobileMenu()">嚴選台灣高山茶品</a>
+            <a href="#brewing" onclick="toggleMobileMenu()">職人泡茶計時器</a>
+            <a href="#b2b" onclick="toggleMobileMenu()">企業福委會 & 批發專區</a>
+            <a href="#store" onclick="toggleMobileMenu()">新北鶯歌老街實體門市</a>
+            <div style="margin-top:14px;">
+                <button onclick="toggleMobileMenu(); openLineModal();" class="btn-line-solid">領取 LINE 數位茶友卡（首購現折 $50）</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-layers">
+            <!-- 遠山層 -->
+            <svg class="hero-svg-layer" style="height:46vh;color:rgba(176,204,200,0.58);" viewBox="0 0 1440 400" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,220 C240,120 420,260 720,160 C1020,60 1240,210 1440,140 L1440,400 L0,400 Z"></path>
+            </svg>
+            <!-- 飄動雲霧 1 -->
+            <svg class="hero-mist-1" style="color:rgba(255,255,255,0.75);" viewBox="0 0 1440 160" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,90 Q180,30 360,85 T720,80 T1080,90 T1440,70 L1440,160 L0,160 Z"></path>
+            </svg>
+            <!-- 中景茶園層 -->
+            <svg class="hero-svg-layer" style="height:33vh;color:rgba(91,142,138,0.4);" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,180 C320,90 540,230 880,140 C1140,70 1320,170 1440,120 L1440,320 L0,320 Z"></path>
+            </svg>
+            <!-- 飄動雲霧 2 -->
+            <svg class="hero-mist-2" style="color:rgba(255,255,255,0.86);" viewBox="0 0 1440 140" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,60 Q240,110 480,65 T960,75 T1440,55 L1440,140 L0,140 Z"></path>
+            </svg>
+            <!-- 近景茶壟層 -->
+            <svg class="hero-svg-layer" style="height:18vh;color:rgba(31,94,91,0.18);" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,110 C280,170 520,50 840,110 C1120,160 1300,80 1440,100 L1440,200 L0,200 Z"></path>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-pill">
+                <span>台灣高山茶園產地直送</span>
+                <span style="color:var(--tea-gold);">•</span>
+                <span>新北鶯歌老街實體茶行</span>
+            </div>
+
+            <h1 class="serif-title hero-title">
+                雲霧滋養山頭氣
+                <span>一杯茶，一世緣</span>
+            </h1>
+
+            <p class="hero-desc">
+                親自走訪大禹嶺、梨山、杉林溪與阿里山海拔千公尺以上茶園，嚴選一心二葉手採茶菁。把茶農的純粹初心，帶入您的日常茶席與企業贈禮。
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#catalog" class="btn-primary-lg">探索台灣高山茶品</a>
+                <a href="#b2b" class="btn-secondary-lg">企業福委會 / 批發採購</a>
+            </div>
+
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="serif-title trust-num">1,000m+</div>
+                    <div class="trust-label">純淨高海拔茶區</div>
+                </div>
+                <div class="trust-card">
+                    <div class="serif-title trust-num">100% 台灣茶</div>
+                    <div class="trust-label">絕無混充進口茶</div>
+                </div>
+                <div class="trust-card">
+                    <div class="serif-title trust-num">SGS 檢驗</div>
+                    <div class="trust-label">農藥殘留合格把關</div>
+                </div>
+                <div class="trust-card">
+                    <div class="serif-title trust-num">好茶配好器</div>
+                    <div class="trust-label">鶯歌老街實體體驗</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事與產地溯源 SECTION -->
+    <section id="story" class="section-pad">
+        <div class="container story-layout">
+            <div class="story-banner-card">
+                <span class="story-tag">職人選茶哲學</span>
+                <h3 class="serif-title story-quote">
+                    「我們不只賣茶，而是替茶友上山尋找每一季最誠實的風味。」
+                </h3>
+                <p class="story-body">
+                    高山茶區日夜溫差大、終年雲霧繚繞，茶葉生長緩慢，使茶菁累積豐富的茶胺酸與果膠質，苦澀度低、喉韻甘甜。芳霖茶緣堅持每一季春茶、冬茶親自赴茶園試茶批購，從源頭把關品質與價格。
+                </p>
+                <div class="story-check-list">
+                    <div>✓ 明確定標：清楚標示產區、海拔、茶樹品種與烘焙度</div>
+                    <div>✓ 鶯歌陶藝結合：在陶瓷之都體驗「好茶配好器」的品茗美學</div>
+                </div>
+            </div>
+
+            <div>
+                <span class="section-eyebrow">TERROIR & ALTITUDE</span>
+                <h2 class="serif-title section-heading">台灣四大高山烏龍茶產區風土</h2>
+                <p class="section-sub">同樣以「青心烏龍」為主，卻因海拔高度、微氣候與土壤差異，孕育出截然不同的山頭氣韻。</p>
+
+                <div class="terroir-grid">
+                    <div class="terroir-card">
+                        <div class="terroir-header">
+                            <h3 class="serif-title terroir-title">大禹嶺高冷茶區</h3>
+                            <span class="altitude-badge">2,100m - 2,600m</span>
+                        </div>
+                        <div class="terroir-meta">代表小產區：合歡山系高冷茶園｜品種：青心烏龍</div>
+                        <p class="terroir-desc">台灣高冷茶之巔。常年低溫霜雪滋養，茶湯飽滿醇厚，帶有冷冽優雅的蘭花冷香與極強回甘喉韻，極為耐泡珍稀。</p>
+                    </div>
+
+                    <div class="terroir-card">
+                        <div class="terroir-header">
+                            <h3 class="serif-title terroir-title">梨山高山茶區</h3>
+                            <span class="altitude-badge">1,800m - 2,500m</span>
+                        </div>
+                        <div class="terroir-meta">代表小產區：福壽山、華崗、翠巒｜品種：青心烏龍</div>
+                        <p class="terroir-desc">茶菁肥厚、果膠質含量高。湯色蜜綠透亮，香氣清揚細膩，入口清醇鮮爽，常帶有獨特的高山花果甜香。</p>
+                    </div>
+
+                    <div class="terroir-card">
+                        <div class="terroir-header">
+                            <h3 class="serif-title terroir-title">杉林溪高山茶區</h3>
+                            <span class="altitude-badge">1,200m - 2,000m</span>
+                        </div>
+                        <div class="terroir-meta">代表小產區：龍鳳峽、羊仔灣、軟鞍｜品種：青心烏龍</div>
+                        <p class="terroir-desc">終年雲霧籠罩、竹林環繞，茶湯帶有鮮明的杉林與冷冽山林氣息，層次豐富、香氣持久且底韻沉穩。</p>
+                    </div>
+
+                    <div class="terroir-card">
+                        <div class="terroir-header">
+                            <h3 class="serif-title terroir-title">阿里山高山茶區</h3>
+                            <span class="altitude-badge">1,000m - 1,600m</span>
+                        </div>
+                        <div class="terroir-meta">代表小產區：石棹珠露、樟樹湖、隙頂｜品種：青心烏龍、金萱</div>
+                        <p class="terroir-desc">花香清雅親切、口感圓潤柔順，金萱品種更散發天然淡雅奶香，回甘明顯，是初次品飲台灣高山茶的經典首選。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 嚴選高山茶品目錄 SECTION -->
+    <section id="catalog" class="section-pad catalog-section">
+        <div class="container">
+            <div style="text-align:center;max-width:680px;margin:0 auto;">
+                <span class="section-eyebrow">CURATED TEA COLLECTION</span>
+                <h2 class="serif-title section-heading">嚴選台灣高山茶品目錄</h2>
+                <p class="section-sub">透明化茶葉履歷標示，支援散客零售、伴手禮盒與茶行批發。點擊「茶葉履歷」可查看風味指標。</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="region-pills" id="region-filters">
+                    <button onclick="setFilter('region', 'all')" data-filter="all" class="filter-btn filter-btn-region active">全部茶區</button>
+                    <button onclick="setFilter('region', '大禹嶺')" data-filter="大禹嶺" class="filter-btn filter-btn-region">大禹嶺系列</button>
+                    <button onclick="setFilter('region', '梨山')" data-filter="梨山" class="filter-btn filter-btn-region">梨山系列</button>
+                    <button onclick="setFilter('region', '杉林溪')" data-filter="杉林溪" class="filter-btn filter-btn-region">杉林溪系列</button>
+                    <button onclick="setFilter('region', '阿里山')" data-filter="阿里山" class="filter-btn filter-btn-region">阿里山系列</button>
+                    <button onclick="setFilter('region', '特色名茶')" data-filter="特色名茶" class="filter-btn filter-btn-region">包種 / 美人 / 紅茶</button>
+                </div>
+
+                <div class="roast-select-wrap">
+                    <span>烘焙風味：</span>
+                    <select id="roast-filter" onchange="setFilter('roast', this.value)" class="roast-select">
+                        <option value="all">全部烘焙度</option>
+                        <option value="清香型（無烘焙）">清香型（無烘焙）</option>
+                        <option value="輕焙火">輕焙火</option>
+                        <option value="熟香型（中焙火）">熟香型（中焙火）</option>
+                        <option value="全發酵 / 重發酵">全發酵 / 重發酵</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="tea-grid" class="tea-grid">
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">稀有高冷</span><span>海拔 2,350m</span></div>
+                            <div><div class="tea-subregion">合歡山系高冷茶區</div><h3 class="serif-title tea-name">大禹嶺高冷手採烏龍</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍</span><span class="tea-tag-chip" style="color:var(--tea-earth);">清香型（無烘焙）</span></div>
+                            <p class="tea-desc">生長於海拔兩千三百公尺以上之高冷茶園，終年雲霧低溫，茶菁肥厚柔軟。茶湯蜜綠金黃、飽滿滑順，冷冽花香入喉即化。</p>
+                            <div class="tea-aroma">✦ 風味：冷冽蘭花香、高山果膠甜韻</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 1,800</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('dayuling-103k')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('dayuling-103k')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">店長嚴選</span><span>海拔 2,100m</span></div>
+                            <div><div class="tea-subregion">梨山華崗 / 福壽山茶區</div><h3 class="serif-title tea-name">梨山華崗高山烏龍</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍</span><span class="tea-tag-chip" style="color:var(--tea-earth);">清香型（無烘焙）</span></div>
+                            <p class="tea-desc">梨山高海拔代表茶區，日夜溫差造就極高果膠質。茶湯清澈明亮、滋味清醇鮮爽，帶細膩梨果清香。</p>
+                            <div class="tea-aroma">✦ 風味：清揚高冷花果香、鮮爽甘醇</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 1,350</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('lishan-huagang')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('lishan-huagang')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">山頭氣足</span><span>海拔 1,750m</span></div>
+                            <div><div class="tea-subregion">杉林溪龍鳳峽小產區</div><h3 class="serif-title tea-name">杉林溪龍鳳峽高山茶</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍</span><span class="tea-tag-chip" style="color:var(--tea-earth);">清香型（無烘焙）</span></div>
+                            <p class="tea-desc">終年雲霧竹林環繞的龍鳳峽茶區，茶湯散發獨特的冷冽山林韻味，層次豐富、耐泡度極佳。</p>
+                            <div class="tea-aroma">✦ 風味：冷冽杉林氣息、清雅幽蘭香</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 950</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('shanlinxi-longfeng')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('shanlinxi-longfeng')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">溫潤不傷胃</span><span>海拔 1,500m</span></div>
+                            <div><div class="tea-subregion">杉林溪羊仔灣茶區</div><h3 class="serif-title tea-name">杉林溪炭韻熟香烏龍</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍</span><span class="tea-tag-chip" style="color:var(--tea-earth);">熟香型（中焙火）</span></div>
+                            <p class="tea-desc">嚴選杉林溪高山茶菁，經老師傅慢火細焙。茶湯呈琥珀金黃，滋味醇厚溫潤、不刺激腸胃。</p>
+                            <div class="tea-aroma">✦ 風味：焙火堅果香、焦糖熟果韻</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 880</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('shanlinxi-roasted')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('shanlinxi-roasted')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">經典入門</span><span>海拔 1,400m</span></div>
+                            <div><div class="tea-subregion">阿里山石棹 / 樟樹湖</div><h3 class="serif-title tea-name">阿里山石棹珠露烏龍</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍</span><span class="tea-tag-chip" style="color:var(--tea-earth);">清香型（無烘焙）</span></div>
+                            <p class="tea-desc">阿里山代表名茶，茶葉緊結翠綠。湯色蜜綠透亮，花香親切高雅、入口圓潤柔順且回甘迅速。</p>
+                            <div class="tea-aroma">✦ 風味：清雅玉蘭花香、圓潤生津</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 780</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('alishan-zhulu')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('alishan-zhulu')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">冷泡首選</span><span>海拔 1,250m</span></div>
+                            <div><div class="tea-subregion">阿里山隙頂茶區</div><h3 class="serif-title tea-name">阿里山高山奶香金萱</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">臺茶12號（金萱）</span><span class="tea-tag-chip" style="color:var(--tea-earth);">輕焙火</span></div>
+                            <p class="tea-desc">正宗阿里山高海拔手採金萱，熱泡散發自然淡雅乳香與花香，冷泡更是甘甜零苦澀。</p>
+                            <div class="tea-aroma">✦ 風味：天然淡雅奶香、清甜桂花韻</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">150g (四兩) / 真空罐裝</span><span class="serif-title tea-price">NT$ 650</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('alishan-jinxuan')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('alishan-jinxuan')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">天然蜜果香</span><span>海拔 450m</span></div>
+                            <div><div class="tea-subregion">新竹北埔 / 桃園龍潭茶區</div><h3 class="serif-title tea-name">北部小綠葉蟬東方美人</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心大冇</span><span class="tea-tag-chip" style="color:var(--tea-earth);">全發酵 / 重發酵</span></div>
+                            <p class="tea-desc">無農藥友善耕作，經小綠葉蟬著涎吸食嫩芽，茶湯琥珀明亮，自帶天然熟成水蜜桃與蜂蜜甜香。</p>
+                            <div class="tea-aroma">✦ 風味：熟果蜜糖香、白毫琥珀茶湯</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">75g (二兩) / 精緻罐裝</span><span class="serif-title tea-price">NT$ 920</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('oriental-beauty')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('oriental-beauty')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+                <div class="tea-card">
+                    <div>
+                        <div class="tea-card-banner">
+                            <div class="tea-card-top-row"><span class="tea-badge">伴手禮熱銷</span><span>海拔 1,000m - 2,350m</span></div>
+                            <div><div class="tea-subregion">四大高山產區綜合體驗組</div><h3 class="serif-title tea-name">鶯歌老街限定・高山茶風味盲盒</h3></div>
+                        </div>
+                        <div class="tea-card-body">
+                            <div class="tea-tags"><span class="tea-tag-chip">青心烏龍 / 金萱 / 紅玉</span><span class="tea-tag-chip" style="color:var(--tea-earth);">清香型（無烘焙）</span></div>
+                            <p class="tea-desc">專為老街旅客與福委會小資贈禮設計！精選大禹嶺、梨山、杉林溪、阿里山等六款特色茶品。</p>
+                            <div class="tea-aroma">✦ 風味：一次品嚐台灣四大山頭風味</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-footer">
+                        <div class="tea-price-row"><span class="tea-spec">15g × 6款高山茶包禮盒</span><span class="serif-title tea-price">NT$ 450</span></div>
+                        <div class="tea-btn-row"><button onclick="openProductModal('gift-blindbox')" class="btn-card-outline">茶葉履歷</button><button onclick="addToCart('gift-blindbox')" class="btn-card-solid">+ 加入選茶</button></div>
+                    </div>
+                </div>
+</div>
+        </div>
+    </section>
+
+    <!-- 職人泡茶指南與互動計時器 SECTION -->
+    <section id="brewing" class="section-pad">
+        <div class="container">
+            <div class="brew-box">
+                <div>
+                    <span class="story-tag">BREWING GUIDE</span>
+                    <h2 class="serif-title" style="font-size:1.85rem;font-weight:800;line-height:1.3;">職人沖泡參數與計時器</h2>
+                    <p style="font-size:0.9rem;color:rgba(255,255,255,0.84);margin-top:10px;line-height:1.7;">
+                        好茶需要對的水溫與時間喚醒。選擇您手邊的茶款型態，讓計時器陪您泡出一壺完美茶湯。
+                    </p>
+
+                    <div class="brew-tabs">
+                        <button onclick="selectBrewType('ball')" id="brew-tab-ball" class="brew-tab active">球形高山烏龍</button>
+                        <button onclick="selectBrewType('strip')" id="brew-tab-strip" class="brew-tab">條形包種 / 美人 / 紅茶</button>
+                        <button onclick="selectBrewType('cold')" id="brew-tab-cold" class="brew-tab">高山冷泡茶隨身瓶</button>
+                    </div>
+
+                    <div class="brew-specs-grid">
+                        <div class="brew-spec-item">
+                            <div class="brew-spec-label">建議水溫</div>
+                            <div id="spec-temp" class="serif-title brew-spec-val">95°C - 100°C</div>
+                        </div>
+                        <div class="brew-spec-item">
+                            <div class="brew-spec-label">茶水比例</div>
+                            <div id="spec-ratio" class="serif-title brew-spec-val" style="color:#fff;">1g : 50ml</div>
+                        </div>
+                        <div class="brew-spec-item">
+                            <div class="brew-spec-label">可沖泡次數</div>
+                            <div id="spec-infusions" class="serif-title brew-spec-val" style="color:#fff;">5 - 7 泡</div>
+                        </div>
+                    </div>
+
+                    <div id="spec-tip" class="brew-tip-box"></div>
+                </div>
+
+                <div class="timer-panel">
+                    <div style="font-size:0.85rem;color:rgba(255,255,255,0.85);">選擇沖泡泡數</div>
+                    <div id="infusion-buttons" class="infusion-pills"></div>
+
+                    <div class="timer-circle">
+                        <span id="timer-label" style="font-size:0.72rem;color:#F4D27A;letter-spacing:0.1em;">第 1 泡建議時間</span>
+                        <span id="timer-display" class="serif-title timer-digits">00:50</span>
+                        <span id="timer-status" style="font-size:0.72rem;color:rgba(255,255,255,0.68);">準備就緒</span>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button onclick="startBrewTimer()" id="timer-start-btn" class="btn-timer-start">開始計時</button>
+                        <button onclick="resetBrewTimer()" class="btn-timer-reset">重設</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 企業福委會 & 批發採購專區 (B2B) SECTION -->
+    <section id="b2b" class="section-pad" style="border-top:1px solid var(--border-soft);">
+        <div class="container">
+            <div style="text-align:center;max-width:680px;margin:0 auto;">
+                <span class="section-eyebrow">CORPORATE GIFTING & WHOLESALE</span>
+                <h2 class="serif-title section-heading">企業福委會三節禮盒 & 大宗批發專區</h2>
+                <p class="section-sub">支援三聯式統一發票、客製企業賀卡、滿額階梯折扣與免費寄送企業試喝體驗包。</p>
+            </div>
+
+            <div class="b2b-grid">
+                <div class="b2b-card">
+                    <div>
+                        <div class="b2b-top">
+                            <span class="b2b-tier">小資福利 / 辦公室團購</span>
+                            <span class="serif-title b2b-price">$300 - $500</span>
+                        </div>
+                        <h3 class="serif-title" style="font-size:1.25rem;font-weight:800;color:var(--tea-dark);">高山茶韻隨行體驗禮盒</h3>
+                        <ul class="b2b-list">
+                            <li>• 綜合高山立體茶包組（烏龍 / 金萱 / 蜜香紅茶）</li>
+                            <li>• 文青風手提禮盒包裝，免額外提袋</li>
+                            <li>• 滿 30 盒享企業團購 9 折優惠</li>
+                        </ul>
+                    </div>
+                    <button onclick="fillB2BPlan('小資福利級 ($300-$500) - 高山茶韻隨行體驗禮盒')" class="btn-card-outline" style="width:100%;padding:11px;">選擇此方案詢價</button>
+                </div>
+
+                <div class="b2b-card featured">
+                    <span class="b2b-hot-tag">福委會三節最熱銷</span>
+                    <div>
+                        <div class="b2b-top">
+                            <span class="b2b-tier" style="background:var(--tea-gold-light);color:var(--tea-earth);">中階主管 / 客戶贈禮</span>
+                            <span class="serif-title b2b-price">$600 - $1,200</span>
+                        </div>
+                        <h3 class="serif-title" style="font-size:1.25rem;font-weight:800;color:var(--tea-dark);">山嵐雙罐精裝高山茶禮盒</h3>
+                        <ul class="b2b-list">
+                            <li>• 阿里山或杉林溪手採高山烏龍（雙罐裝各150g）</li>
+                            <li>• 附SGS檢驗說明卡、燙金禮盒與專屬提袋</li>
+                            <li>• 滿 50 盒免費客製企業 Logo 貼紙與祝福小卡</li>
+                        </ul>
+                    </div>
+                    <button onclick="fillB2BPlan('中階三節禮盒級 ($600-$1,200) - 山嵐雙罐精裝高山茶禮盒')" class="btn-card-solid" style="width:100%;padding:11px;background:var(--tea-gold);">選擇此方案詢價</button>
+                </div>
+
+                <div class="b2b-card">
+                    <div>
+                        <div class="b2b-top">
+                            <span class="b2b-tier">高階 VIP / 貴賓商務</span>
+                            <span class="serif-title b2b-price">$1,500 - $3,000+</span>
+                        </div>
+                        <h3 class="serif-title" style="font-size:1.25rem;font-weight:800;color:var(--tea-dark);">芳霖茶緣 × 鶯歌陶藝聯名禮</h3>
+                        <ul class="b2b-list">
+                            <li>• 梨山華崗或大禹嶺頂級手採高冷茶</li>
+                            <li>• 聯名鶯歌在地陶藝家手作茶杯或茶倉</li>
+                            <li>• 支援貴賓個別地址分送配送服務</li>
+                        </ul>
+                    </div>
+                    <button onclick="fillB2BPlan('高階VIP商務級 ($1,500-$3,000+) - 芳霖茶緣×鶯歌陶藝聯名禮')" class="btn-card-outline" style="width:100%;padding:11px;">選擇此方案詢價</button>
+                </div>
+            </div>
+
+            <div class="b2b-form-card">
+                <h3 class="serif-title" style="font-size:1.35rem;font-weight:800;color:var(--tea-dark);">企業福委會 / 茶葉批發快速詢價單</h3>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">填寫需求後可一鍵生成正式詢價摘要並複製傳送至 LINE，專人 24 小時內提供報價單與茶樣寄送。</p>
+
+                <form id="b2b-form" onsubmit="handleB2BSubmit(event)" class="form-grid">
+                    <div>
+                        <label class="form-label">公司行號 / 單位名稱 *</label>
+                        <input type="text" id="b2b-company" required placeholder="例如：盛鎰科技股份有限公司 福委會" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">聯絡人姓名與職稱 *</label>
+                        <input type="text" id="b2b-contact" required placeholder="例如：林小姐 / 福委會主委" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">聯絡電話 / LINE ID *</label>
+                        <input type="text" id="b2b-phone" required placeholder="0912-345-678" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">採購用途與預算方案</label>
+                        <input type="text" id="b2b-plan" placeholder="例如：中秋節禮盒 / 預計 80 盒" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">預計採購數量（盒數或斤數）</label>
+                        <input type="text" id="b2b-qty" placeholder="例如：100 盒（或批發 30 斤）" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">是否申請「企業免費試喝包」？</label>
+                        <select id="b2b-sample" class="form-input">
+                            <option value="是，請寄送企業試喝包（附提案型錄）">是，請寄送企業試喝包（附提案型錄）</option>
+                            <option value="否，請先提供報價單即可">否，請先提供報價單即可</option>
+                            <option value="預約親臨鶯歌老街門市現場品茗洽談">預約親臨鶯歌老街門市現場品茗洽談</option>
+                        </select>
+                    </div>
+                    <div class="form-span-2">
+                        <label class="form-label">備註需求（交貨日期、客製貼紙、統一編號等）</label>
+                        <textarea id="b2b-note" rows="2" placeholder="請輸入您的其他需求..." class="form-input"></textarea>
+                    </div>
+                    <div class="form-span-2">
+                        <button type="submit" class="btn-primary-lg" style="border-radius:14px;">生成企業詢價單並複製傳送</button>
+                    </div>
+                </form>
+
+                <div id="b2b-result" class="b2b-result-box hidden">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:0.84rem;font-weight:700;color:var(--tea-dark);">✅ 企業詢價單已生成（已自動複製）</span>
+                        <button onclick="copyB2BText()" style="background:var(--tea-primary);color:#fff;font-size:0.75rem;padding:4px 10px;border-radius:8px;">再次複製</button>
+                    </div>
+                    <pre id="b2b-summary-text" class="b2b-pre"></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 鶯歌老街門市 & LINE CRM 數位會員 SECTION -->
+    <section id="store" class="section-pad" style="background:#fff;border-top:1px solid var(--border-soft);">
+        <div class="container store-crm-grid">
+            <div class="store-card">
+                <div>
+                    <span class="section-eyebrow">FLAGSHIP STORE</span>
+                    <h2 class="serif-title section-heading">新北鶯歌老街實體門市</h2>
+                    <p class="section-sub">漫步鶯歌陶瓷老街，歡迎走進「芳霖茶緣」歇腳奉茶。現場備有當季高山春冬茶與鶯歌在地職人茶器，提供冷泡茶奉茶與茶席品評。</p>
+
+                    <div class="store-info-item">
+                        <div class="store-icon">📍</div>
+                        <div>
+                            <strong>門市地址</strong>
+                            <div style="color:var(--text-muted);">新北市鶯歌區陶瓷老街商圈（芳霖茶緣茶行）</div>
+                        </div>
+                    </div>
+                    <div class="store-info-item">
+                        <div class="store-icon">🕒</div>
+                        <div>
+                            <strong>營業時間</strong>
+                            <div style="color:var(--text-muted);">週二至週日 10:00 – 19:00（週末假日歡迎現場品茗）</div>
+                        </div>
+                    </div>
+                    <div class="store-info-item">
+                        <div class="store-icon">🍵</div>
+                        <div>
+                            <strong>老街限定體驗</strong>
+                            <div style="color:var(--text-muted);">門口冷泡高山茶奉茶｜30分鐘高山茶席體驗｜老街風味盲盒伴手禮</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border-soft);">
+                    <a href="https://www.google.com/maps/search/?api=1&query=鶯歌老街+芳霖茶緣" target="_blank" rel="noopener noreferrer" style="padding:10px 18px;border-radius:999px;background:var(--tea-primary);color:#fff;font-size:0.84rem;font-weight:600;">開啟 Google 地圖導航</a>
+                    <a href="https://www.facebook.com/fanglinteafate/?locale=zh_TW" target="_blank" rel="noopener noreferrer" style="padding:10px 18px;border-radius:999px;background:#fff;border:1px solid rgba(31,94,91,0.3);color:var(--tea-dark);font-size:0.84rem;font-weight:600;">Facebook 尋茶日記</a>
+                </div>
+            </div>
+
+            <div class="crm-card-box">
+                <div>
+                    <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:var(--tea-line);color:#fff;font-size:0.72rem;font-weight:700;margin-bottom:10px;">LINE CRM 數位茶友會</span>
+                    <h3 class="serif-title" style="font-size:1.45rem;font-weight:800;color:var(--tea-dark);line-height:1.35;">一鍵領取數位會員卡<br>新客現折 $50 ＋ 送冷泡茶包</h3>
+                    <p style="font-size:0.84rem;color:var(--text-muted);margin-top:10px;line-height:1.65;">免下載 APP、免繁瑣填表。加入官方帳號即可記錄您的品茶風味偏好，春茶、冬茶上市第一時間通知。</p>
+
+                    <div class="vip-pass">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <div style="font-size:0.65rem;letter-spacing:0.14em;color:#F4D27A;">FANGLIN VIP TEA CLUB</div>
+                                <div class="serif-title" style="font-size:1.05rem;font-weight:700;margin-top:2px;">芳霖茶緣 · 數位茶友卡</div>
+                            </div>
+                            <span style="font-size:0.68rem;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.16);">免卡隨身</span>
+                        </div>
+                        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end;">
+                            <div>
+                                <div style="font-size:0.68rem;color:rgba(255,255,255,0.72);">專屬禮遇</div>
+                                <div style="font-size:0.8rem;font-weight:700;color:#F4D27A;">首購現折 $50 · 生日禮券 · 集點換茶</div>
+                            </div>
+                            <div style="font-size:0.72rem;font-family:monospace;color:rgba(255,255,255,0.8);">NO. FL-2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openLineModal()" class="btn-line-solid">立即體驗一鍵綁定 LINE 茶友卡</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFlOTAxMDAwMGM5MDQwMDAwNDQwODAwMDAwNzBiMDAwMGI2MGIwMDAwYWYwZTAwMDA3MzE1MDAwMDAxMTYwMDAwNWQxODAwMDAyYTE5MDAwMDIwMjIwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAyADIAwEiAAIRAQMRAf/EALQAAAEFAQEAAAAAAAAAAAAAAAADBAUGBwIBAQEBAQEAAAAAAAAAAAAAAAAAAwIBEAACAgICAQMEAwEAAAAAAAABAgADBBEQEhMUICEVIjAxBSMyQREAAQMBBAcHAgMHBQAAAAAAAQACESEDEjFRBBAiMkFhkSAwcYGhseHR8BNiwRQjM0BCUnIVY4Ki8RIAAQMCBAYDAQEAAAAAAAAAAQARITFBUWFxkRCBobHB8CDR4fEw/9oADAMBAAIRAwEAAAHZQAAADkdcwFe2ytUSnI6Sg294eDOvdF8FDf2SOHctT48aEV6wTe+gcVAAY1suNDZQABHuVaclaLRsRZ3JN6R6kdldxKwUyFAANFYoPFouVeVdnfIase+d57csqyAGHhjWy40NlDkNqSrY7RbiQjG0ZKVZNx0Dp6IiYUQCzJkA7fOxDPeGInRBcR1O0KG2xfO6HeuKdY1suNZdbLXbBn+2Unb2zni0JzIdZXjR01DyRipQetXPogiVTEd35yD1eRHKwAAFQezNGrF6FjWx45KT0yH7lKxs0DOUm6j2gDtSUCTX1QKkSB6z8AO2gJVeD7E0AAAFOuMLpt7md3pAtF0oeibbI1d1WeKPLTWrJlRNdt3lxzWmHFoy4q0+2SkFCWZc7hWUc4rH3F9ByUpJ/HK0TTW5V/mH2hpzf1eUhQ6vYK/aJsF4o+g87qsRcanxRKVirVxVZ8rDZcVpkg7rFS9vpVslJ+xvFbDeVaOqMZB4hxN7M5nqFB0km7kK9trIW6EmcO6dAWCv2ibPdazLTfJRdyiJvYqxtJTigA9jI+xtepwVjhluKOmi7VzX5deU7zzGzEPxSRjpJAIQs+56krw5hntarF2pO2mlxFuoHeNCR5cSkeegegAOPFBC8S7EN+11glI+IDhl28Dlo7BBkw0C1XnKlRhacz2PHMO9lrlj5eVO3UKzbaS4E5AAEeznI4M/fAOF2AHXij4NHoAAAEO4iXkJe6sOsa2XGpSWygBnSdCjts6+3YVMXszMm90wzPsbKzbRFouwKxrXnVgKv7tCzlb653YhlXXttr/F06mq8CEsY1suNOtlAAAGdOvvO2uSSlmgNNvX3cvh0kjOOHlXLQPaupOR3U2jDuNo0ZyM1YedtXgRkwB0Y1suNDZTGgbKY0DZTGgbLxjo80uKpJptZ0K+VYWAr5tvZ31KIyWly+OmHeymNHFNlMaBspjQNlxoB//aAAgBAQABBQL3k6jZaiNmNDe5myZ8zZEF7iLmNFy1MB3+UnUszIzM8TFYz0qrErT2GpTGw1MfFYRWKSvMgO/xWWiuW3GyVYpaJWE4sMRte2wxbI9avLcUrKrikrtD/guu8cJLmnGC8vZyp2OGbUJ3xX+pdjBoCUNNws91tnjHy5pp8c3DYIz79ijQJ1Gs46mb1Fs5up8k2UNVnkHJOpdb5DjU9BYfnla9wIBNSw6HCpxaeEOxxk09hTb4yDvnMsmLV2MPsrbmwfHPY8ouvZlVdTh2cE6jHua06CeKCoRzxX+ydQceMQqoh4VNwLr22J3Ct0IO5ltpcRNtwTqNZvgDcVesLbPcTuIbeVKieQe/LTTYj7XMbbYa6WWHlF3P1C3aNX+AHXuzF2uG2muO3qGls3pcnsQ+m6GCM+5aei97CRZscm7qe5Do86ji+7xw5K9KMsji0bWk6c/JmU7rGXUoqSG0Nw32L5D1/wC1oSKEbQQTIB022lVPkKqFFbS6zoLLPIb6VVTrdbhhB8Efu20Vx86OX3XWGCUdSi7jgau8azUxuxAGo1mpZkdAg3Owi2huLT9jdZZtYirHteYz7Q/s/BIDD7MdatWMP7LQNwDUycfvOs8TAU2FVS0WKTqdTZH0TiulYtxg0rUiJ/nXay6uN95oXyWriopHybhpqjtbsTytfTKafGK11y+MrHJpmOCiqAIapdX9oxyqU4+6wnRIn+VqG7KC89AxiIEFp0tI22YumxG2sf8Ada79tv6ivqeWE74rHw/6nX478LZvjLbS4a7bLTa4j6aMm4Br2kbhGuepi18Wn4UbMdN8o25lvtsRNKRuMChrfuPaG4YibWCzU8vDNLD8ouuSu54o39YUFyBrjMrmLb1PtsX2dJ9qxrIPiInuyrexw6+SNy2vxnGu7j2tX7Vrmvdk3dBVX3IGvZbV5B8oX/kwk+sLPrCz6ws+sLPrCz1QKepWepWDLUT1onrRPWietE9aJ60Q5s+XNVXjHtup8ksrltBT2KvY36WFoX1Km0rHbbEU/Nm+EOwqlpTT4/wW0iyWVFI2MpKfxavPo0o/ixW74nY+in08T6eIP48CeinoY2EiQ1rK6S8qqFf4iNyzDhBQplsIuWpgsU+w2qI2Woj5bGAFzXhwDX5SNx8RTGxGENLCfInYz5MFLGLiMYmIogGvwf/aAAgBAwEBPwHXa6a1tG7R9F+/tPyDp8r9icd609z+q/0//c9Plfs9qzdtJ8/rRDS3spaM8/uhVnattN0/XsucGiTQBFz9JMN2WffryVlo7bPAVz49kicaq10S7tWRg5fRaPpN/ZdR3v8APYcTpL4G43765JrQ0QKAdxpWj3ttu8PX5WjW/wCIOYx+urTbW626MXey0ey/DaBx4+PdWo/AtA8brsf1+ur+Jb8mfp893pbLzDyr0+Foj7zG8qdFoNXWjvusq1ti14gEASDe3SeERNfdaNsi6XCcboxCcYBJ4K0tL5mMBheioE8OKs3OMy2MjhPlinOgExMcBimvdaECktc41xAHAgare2uwwbzo8BKtLY321iMqiONMa8MkRMjNaLb/AIYIOa0GYtADBpzzVrZ3oYXycScA0f45/pK0ZgIDromsGIonzFBPIpwLw92NcYAEDGJqPcqzeDswRd4HH5Vo7KmbuDRn4oCpkhrRF0isEyAQeZxVnfweB4jj5K3ZLrOuJw8MT4xgn2d10XRtOJqKXTkeEcuKsWOFZkHGcYG76JrC6YWjbFraNzn6+ydYtcIIxM+et9mHAgjHU5sgg8ULJtab0T5a3WLSbxElWrrrXHIFaCzYJzK0r929lp1+/BAzXPutOfQMGLvv3Vky40NyVtZ/iNLenitEtYmzdQjD6dy94YCTwWjNNq82rvL75e+vStHv7Td4evytG0q9svo73+VChW+kuDnBrgAFftKbeP5QnaTaAkXhTjCFvaEE3xTkra2tLONsGeSYH6SReOyMfvNNbdAAwHYt9FFpXB2f1QtrSwo8Xhn8/VM0tjv6o8aL9ms3ViZ5n6r9ls/7fU/VOsbFuMD/AJH6p77LBjLx8THvKstDLqvoP7ePx7prQ2gEDtv0RjuEeFPhW+jCzwJTReMSmaC3iSUyyazdaB2f/9oACAECEQE/AdYs/JbI5r8TkvxOSvA8FcBwKIjtUb4ountB+ac2PDsDZHPuWO4JzY1WY9E4z3Q2hGrBvj3bDVPFVacEBRO1AQjqIjU1qDaaniVacEDyTigsIRCGoxwTeKlOKlOwCnWDrnXKCtCmVBHd2Y4omUDCeOPcgSnGBGtjo8E5mWtrFAyVwZK6Mk1oKMN7LXwrodgiwq8VfKvOQB4lG0y7gPKa+UUbQomez//aAAgBAQEGPwLuKVVIC3isSuKxK3iqwVWnf7PVVqq0VaqjR2N0KlFmqUW117uqrhkq0HqqDVHbqqhUqPVUwyVO45rMlSanXTu5FCsiFz7UrMlc+5p2+ayIU9meik4n0/kpGI9VPDj2LvVTwHv2o76eB91d6a5zQHYgfyBCnLVGanLuOWundzmoyUZBTn24HfzkozCd4pvgjdxUOyxWMNrPY4ycIVOpdH30Qki9xjPsQc/dUOzNfBVrrCvfcqXHYjGPXw1O8E3xXnqpMHIVlG9IgYK9ax+VuQ5jmtnUXdFjS8Vjg3wQus/5ExPPNbWOrZ9kJkVrnCkzcFMcSoFAFCnFSXQJqRwHJbBHgaoXtzLP4QIwOdNXnqrKhorlvFbdPP7CH7yp5T04KbxPTVXBC4NzzXHwMKSaOFB865X4joM4NOWalmyYqzlrNJovyt4DiclH9VB5lVeZzpCuHh/56JtZIAlea81XAqgA/VF76huAzOfkhy2j+muQYPVXW4kxOJlSREc5P0TTd2YHRXhqvPEMH9PE/CofJNcRVzauxKvNMeoVTOpoiANqP8flXvPooo29ifoE939N2Ov/AIrwmnMrzTvFN8FV+zl8rYAyjALMnE9hrsC10+KkdEwHEBU1RxWb8TzKuO4DFXRwEdNd6FjB9FVwA5YoAUATvBN8VOYUZd+dQVQqHXGanIKclGfeYKvcxkpz1cwge5wWGuO3eXjrvdVHA+/antz0Ve1HAe6vdOxHRQcR2qdmvbgYlR17MdFkQqsPlC3Hei3Hei3Hei3Hei3Heia+7vYBbpW6eq3VulbpW6VulbpW6VurMlR17XNXXBZjsAZ0TWcGBbp6j6LeiBFPfyqjLqzE4iVxPM/pyWBPnCo3gcTy5IbPH83LNP8AqgoC59xXqq9V/aqWv/X5X8T/AK/KDr8xwhE3seS3vRb3ot70W96Le9Fveiku1U6qnXu9nosiq1VaLEdjEKlVSizK2unfVVKKkFbpXFYlcVulVgKtVTuP/9oACAEBAgE/IfmAHJAGavY8qblEUdQqsciOyxhzJTehWEOZCpHc7oCjoFXsedNwgA4IIy/1ADksAhCBfNTkEUkTsPoKzhzrsiC7p6DomD7CUA3Ah1X9hVIesdVR2HKuyLSJ3H2EIwLZKcwgA4Lg/wCQ56rC5RKywKfqk/OfSHUs778H9FU8yPxaAxdWdyCVM77qT8Z9ondcVPxD3quLj/AYYnQeTkrnSafCjT74sRVjxaDxDrwRCc8HMfg8+FOv2rnSGYDUeRl8huq2GJROPSGGJ1PgZIgLoDNFyD4RiBUWX6kS6vMgSuwY4jDAaHwckMXSGyrcYH4AAkwAiYIQGX6v4lMPtOssPgSRgKwbpmCLBdEugHQxJk8A04cs4/xqYfSJikBl+IAAiQeLIA3nRYKZ/b+OFR1+BnwcXtHwAKE8AHomOfwi/wBP6ToJ2nRccBASaAOjluOB2CGFtXW/A5kBWUPIHAH0Jg5ROH4FFc7plqcC5AhU/EeK01sjBuOR3CEAIoQ6z8bchJWRhfnbiGoqkEDgehADuUGajqs9Z/CEvXhZC6GKgQafLIwvzus7G3IyEw/0H0LUXoI4NsBfi5QADAIx2FBFR1/wMTj5ai9DCcf6Anxm6Qm9gCA3jWKhAIfYKtumsiTkM0dURB0bEFUop3QYTdJzyQeyIIth8ko1CWDMuPwhVoAEbHRBaiL0T1QS0ANDVPWHBgVXNMlATVwBdlQdLqYBMmInrQTrQLpvYknxk6wpGfcUAyN1GgJsiJRjcG4xgXrJks2CKBrmdL5gIfAaIOAUCoo2EcCxSmow6DwhsCpihLPUmgQLuJAOTcTeogPdHu1QFnV0Qi2ECBMh6WrUsgrPqgXjSoAEtkiNUwmA3Sb4IhAhAEDjFmLC2KAAUAAsrzkqHqA3RrCgDnAwIOyhISJMk3L6sEBVIM4Vwj6CqA0QCADtiiHUDIOhVLUd0EBAnwRSeXh0RTmngi4i4EgZtDR1QBjA44NZmrlN8QCGYAX0Cf5BGmG43hGAYADFuQsal7lQqaMhD0A+0zDMDXIfHwTZlRCUcpNl98kRsgNbK8YnoEIIFzzwqRiMcFlBwQLShOkBsKIg4rSKAU0P1USBLQvch4VKDiAHmlJE5owEj11mvcnmgiRVjcCayqmrupGXYU2AcFERoNAqWtTqUDPTqgJdlQBiqSGBxUFh37J4wTRgmJZIuGbPVAIo4sAdzm1BQKIQOABqakkVG9Vh6TJkT9q0WdQRBG6aEs7InvpAKMFxbJU3RPGiQ5MTOdB6yccvJs2tsggUeZgOPcSEDYc4LNG5RbHTR4EEggAUDenmASCPAUDgMk5Ii9QksMggNoOsBJuRyHUoHC5qQ5OoGfcU2s3WU7sQRhEwvEMTlgGMPmjA2jA5gC6EaXT4x+hZMHNTxATCIEpd96o5cc3xH7QiIII8IJEAGYDVWAWQaki76IIa5JBLeAhBqBDKgsXZBBQGD5ODKoqn2sQxNyBZBDoh2FAubVIkmMHLAdUMtgwGid2BJtZOkph9AhaykcjPAWJOHsPj3OBNKJYIkjwa1LoOGCBIxTTGwszaXVIa8NZeglOP9BWcjfkYKyMLcxTgBQAw+LRkeB4AOswjVow4MMxTYOFUK91REumk1CyMLczVZyN+QgIQEGhDIpF3tQoQW/e/yAYuLcAq7VRtdbIFCgLghAupWVPROaITTM8RVo4SpREQKY4dUEi596lCAAUAbg6w2jRYqY5OX6+X3E/AB0DuwQxHO6KaR3UeIwjM7PlEc3P8JlzvGi54gAgyDVHLZUsl/UIY/fyZmWXxenYmO/y/iEMfpHHZUskAABAHwE6rdgVr37yTC9e5Mfmv6n2X9T7L+p9l/U+y/qfZAukxSM7TPRH9ZfxCoh7hf0Av6AX9AL+gF/QC/oBAYsT2chkM+veSEyrdifkMMBofByVTUA+9VIDVw1+/gQBUgGpLJ40SKGEW/EFoGczBAG7AKxkmshZhaozwkKruYCSYfBkckiIBBAQXl78jymhJmQdwKfk2A45dkWDAFxLCziFrmUSJUBYUSwZgwgzDw7IxRqyIADkoYYnU+Bl/gCaq1wR9gi1hTqchdg/Rwgjv9WyMxoKsn3oy0S5onNqP6de/9Ikmr1iqGD1dUBnrNe/9L1/pUs4ROzo0mHGd9QjbBF7AgzVXuP8AkAGIcGyvG2bwVPAdrqrGHODurs1yOippuafjWRc1dmmB1VjDlJ3UcB3uqvG+TyUAGAYC3+oxYARmro6xsV+MO6rWw/ZNgNwv6BTYjcqlbDd1+sD0V0dI2QxYABl/h//aAAwDAQICEgMCAAAQ888nc090Mz88o86Esow88G9b8o8ECAAkwUQ8fXo3cEI40AYcc8fhD8QEkwgwg88uCEcj3BuKJcmwuCTTF0bOSinUJAi6+N8ZArCA+qIr4m880IM8ssU+B/a88EYUw88/Oo8aiDHYXFMlZfo88N+nzb3RGf8AKMMMMQwYEkMMMIP/2gAIAQMCAT8Q4wBpXa35bp6M3vFb1PpcFChBXbEl2chGiwBj6YEIY7mIoGo9HxOj3B9ujiIqcdcciBdXouOfwNPiMSAAGoIcFFJ4KZ93gwVTjdqQq2GIcSWT4mqHHPVsEoaHYD2/+GCZ4weNsaKt4Y44aD0PBgwHy3pusUEnm8Cn+VJlF2+GaBdEZ3p6/wDPN8fd3KTVn7OjLVRHURRYqQgrvwFiuFu4qyRWyDEABJ0EppeDzmQYDiRV3IDIrCBuqSJDnVTQqMOWgQ7EJJtUJi1ZbLg+JYwAkVTAktdmZAiIRMScKsi5GgIRpgCN0DMzo3hAxTrSQwaE+JnkQmAMHWd6iYruZuGgHJwjAmTxGDXeDtdNEY4sYCQVBwN4qIEhTMNZZm5RgCLBJKCubAMZMKBlWH4AVjWjkQahuqw6Qq2UIQwEvYIYCXCcTlAhc1gvF4klNIMlSCFrCdU4AeVzCDkWdSMHIcYnETXLSEA0CAKDhDkJy0F8Xx4AEHAEEZFAPbQCxsjizziT2p0X93DR1UwFdtBHd0JCiIGofcOSAAAuABBxB/yusUEjIGBz7FkEAOZueZQSF6sAofbIxyyZ9fIYj/ExbDqwAzKCBAMc7NkHFCgw4YM8FjyQLbiY/OXbiQ0BYgOSBNsYUwtrmgwfH6Wu2BA7FVjtmAl6XbNOWo2iiFEjIAAcsewIAAwGA+G1ob6L91ox/r4yWOuHmp1U5lxyQZyeCbv0c2khp5MnZJ0TfkTtl2IAAAKAfIh4MqWnNz7Popk7VvDIwCPdNwcicAdA/VbwAE71+P8A/9oACAECEgE/EOJjJgvVP4mW4a+ZwEeofEB4CAlMof6fF0/E1XCfgY8akS/+DEqH3ZPcjTg6Xsj7t/lrA4ezP8/zaDOEwWcqgUM4tKhTlAPGK9wQDFAOWpqgbODkmg68AFCWyr3Bam4kP8xPD8iKEEK24EFMyBjiUcAW+F6FyBmpOASG/wAqmBPCU+BT8aH/ABcMFFefGiNXRNTRxgkL0FAgdJGSxdVY1RLyfgTOMFkhwQVk3/FmdECfxYE2Qh5Il5PzCu+qwChbgC1H4//aAAgBAQIBPxD5nwSqSAG5UZsT0YAqnr7VYdF3FPqRrkRkbEFN6RddxR+5U/fajjoozcnoxAQ8UqEgRuP9SAKQSSwAzKeXn0VDzYKVtzNiNgp/cux5IQa9sBc9KXVDAE5CHMuUGgAaBuAagDqHVWubAdwxVYLI9KXVT+1dzwSoO3I3I3CaXn0VBycIAAkAguCMj/k8Ryp1PrEmFLDBwD7Znkmx7Bbodx2TOBiqLUp4DIBm1YKJOCdbH4swFpA2SNk+pTaFgoDQJT49h+DuGylxzMPtmOaeYwV6meWBp/h6e+wHWgTmLp6BgBsFGrd84/xxA6S6wfvHFhp1EHiNmbPVkdEk8NyNpbhGrZ8Y/wBJzB0keDiDsV6Oe4XSh+RZIUX/AKMTgn2XoXgYAdAn6WA9z+lUAGpZU8vy+6KH5ArzPEBywkmyMIq1OpQRwBmrIc3gfaIRJLk1KBQw29tVHojEEfaEYC43FPzi/QwXufwnmHkh4OIPUIMgCL/0YHD4ECYEkmgAqiGjSH2qOyjGL0Yn6IpnWGzv8BII5uVZhzkgCQAOisISZ8EQnJJOcohMKlTYOgOBDDJBcnDLgxE1geX5xjmL0Yj6IR7gfaobIgTAEEUINDxdDPtGJnkobkjoeW3A3JiXf4BOFypkR44mARLnOjfCkrn9qqOYAOTZQ5qk/CE5p6nlunQz7BgZ58CtMURyAcqrzekbDBWmEsSkt+D5JDQS7N+qoD0D3mi2AMXPLg2nAT48oBCMAgiChDzwLLsRkCwQV3DmcoiMSMxc8Jc6xryCHMGpufiZlksAkt0xxtqR3AitOEByIcKEeoHQc1LB3THkeXGSAETmQ3P1wKsD4mw1R1M10PCEntMyD+U/SIsegP0iGAbM12RzciTiUGvRSr2IsfKKwaghDXIEZT8oZ4RHgeakHqB1HJYIC7vZHS4p6DzwOJTVHQcQMksAHzKbQAAhHncc9EIj/hQUTXMfJkuCeo6ssEDd3s60KPbRaovUhz1KoA7mQDIlpxoj6u6AHgRaQpVHuo95S5WbNgnnZtfQsnCDyR7TBf1gjug2BLABdoHfBYQJonCeSQ01KxAhBdsvgCpslCTaRiVy3yJIZxoglAjDA9xmqrpcGqANsmWJAFyDZi1lXnIYoMA71CKuwOpAoYskAAQXBDgihBWiL1AcdQtKjl+yLVSGAGEJ/E1HakZWoM0VoovETWQVm60lU4ubq0jGQKkEDrAwDg7IdrPJILROMYAAk7Rgq/SbxcBCTOZV/uPJiTVwUEv8HgnFwBBB2lY2Yy/E147yYbbGJcYCSrmhBJT1GKGVD0VeUrXSnDJcgDwLMGAXrNkc4PMA7DMVTDE4hiChOZMtJqruPV8jCvzCzRN4KuHgE68wRFZi0QmBGIbdGnD22BBQhkBormSRWyn4KhHY0EMTDyqeRQMBcv0MRCQ89IJrJDOM1IHOzOH2pFQM4xtbZI9nFENK04zlVmseEUghPqWJ/wAgQ+ZDO4sDBCGFq5m6ERC4VNk2pLGVs2SfaNCK966i6qAJLotxuJrD5/wboxAKgvsq6o2iD1jJQEcwxANavOoqniZnzpxnxghzFdgMvILeY9UZcZsduEJqaA+CMsK8IQFqXXtMSDVSCoSYKhBR62WbZncEKOy1do2VhFkFmjM9aSFBUKCKgOqNi7gVhlaDupAzaPCBFYgQ73oQ9BmKeZ1PUAwGBORcgM1MkZgPKn0w7CpZFrRZQvoPElXkDrOwGo3IbAG4qKvVshsIERQKKByKJ7RRmMBd2aHkrqzoTEh4YCswI8uxwcj7CYlQxaNOojlioHwBqUBwPQH3hNimLrlUjU45fstYXqAx6hNBI2ZCSXA4kcU1ZBhoFxUoRGju2mLCgMF/GAYcRGikYNIydRPDEhFDQ2dYpt1VU0TyCE3i8WCAmosAJNygEuwwZ2Rp0gBY+CEXUS8jQCEaqw1uDyfQp643wMwHzjgQSADcqdRxXdHAc6ndGbnCGAPCY8PYVgFziyAzhgLAG5nEmStIXqQw6lanHtosABbzdGT7d0Qdzw1WX3UqHkPxc3Q/XhBCcBTKBB1f6RBxzwljU35WRN7JjgKQDcAMZKP0WI91TESnQ5XWEbDY/vBsuCOo7BYAG7PZ01D6gdCpZ+peQ4EwS4IiLhAAGA+ITlfoiLDZ2OnAhMA5NgrXQKKIgDmP5wYMToJ+lgRU6Dh1mHqqkrgjkQiyNccVHZjMYqOfqXgE9H6gdSgvOUWhDJxrQTqfmQVZIyMAgOR+RcuYjEq8AzGD6UTyQ+lJVIBofxH/AGCGAIocQ3dMBOZvtqoYU611PHOyGHGjJxEFfsj6QFiRrpGA6E615p3ciSgvMEAyAYcGQdnqKGDqFP8AJ6NmrfJosodhxTsTueBaA6PqDmR4QzepsoOP1yQu5c7lZytgzOfyl+TyPDV0yBl3qKmBpxGkACANwao5HfqPsKFSFFPsn9X+JAIYyCjWDcNMUQRBDHP4HgMNx1VolmGQyw+UhRR7J/SGxwOg+xoENJgAALAU+BpAM+pBuiLv2NSG4TZZF43M5xofl69evXoTOVYY6H6RdjQUzXnooh+BhhgeOBGFmViDNpQXfpaANghSQ59SBQfJ+hhfc/hMe0IIPYE8Pbj00fCQPThB1Kbhw1Bk5iCKBZOWGDsgAeqdxvGAtaAukbx0TcrDm66ieQCm9o9QVdnW5ksvHZq9lGZDDJzRjYUOICvixCS16gGxAAYggyUUlTAdzgBcp+lhfc/r/BgjDS9CMip0joewORQcBy2HUFsOteCGM1lC/gFiGtYe5qSaJ8EGBZgNATcW1SzqDPgXsjCs3MimytxbVIJ1V9UtJUchOqLFmYRakqJIansTkEyRzregGAH+R0NAJBweSEX1zjuDQ7qHUoZ2BXkVG+kYeQr2snUd2WzY19qoAaTwJArC2LmvtVX5ZOozso30jLwFLqVM7ipzKEG1yjuHQboaGgAAwHL/AFLCVYAR1UuZcvQ0KqwORftDquz5juWC9TJe5eVgvUzXd8x2KqA69KHVM5MufZeSgwFWAAdP8P/Z" alt="芳霖茶緣 Logo" style="width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;">
+            <div>
+                <div class="serif-title" style="font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:0.15em;">芳霖茶緣</div>
+                <p style="font-size:0.76rem;color:rgba(255,255,255,0.65);margin-top:4px;">一杯茶，一世緣｜台灣高山茶園直送・新北鶯歌老街實體門市</p>
+            </div>
+            <div class="footer-links">
+                <a href="#story">茶園溯源</a>
+                <a href="#catalog">嚴選茶品</a>
+                <a href="#brewing">職人泡茶</a>
+                <a href="#b2b">福委會與批發</a>
+                <a href="https://www.facebook.com/fanglinteafate/?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook 專頁</a>
+            </div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.5);">© 2026 芳霖茶緣 Fanglin Tea Fate. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- 右下角懸浮捷徑 -->
+    <div class="floating-dock">
+        <button onclick="openLineModal()" class="fab-btn" style="background:var(--tea-line);" title="LINE 茶友卡">LINE</button>
+        <a href="#b2b" class="fab-btn" style="background:var(--tea-gold);" title="企業大宗詢價">詢價</a>
+    </div>
+
+    <!-- 茶品履歷詳情 Modal -->
+    <div id="product-modal" class="modal-backdrop hidden">
+        <div class="modal-panel">
+            <button onclick="closeProductModal()" class="modal-close">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- LINE CRM 數位會員卡 Modal -->
+    <div id="line-modal" class="modal-backdrop hidden">
+        <div class="modal-panel">
+            <button onclick="closeLineModal()" class="modal-close">✕</button>
+            <div style="text-align:center;margin-bottom:16px;">
+                <span style="display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(6,199,85,0.14);color:var(--tea-line);font-size:0.74rem;font-weight:700;margin-bottom:6px;">LINE CRM 一鍵建檔</span>
+                <h3 class="serif-title" style="font-size:1.35rem;font-weight:800;color:var(--tea-dark);">領取芳霖茶緣數位茶友卡</h3>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">輸入基本資料即刻生成專屬會員標籤與 $50 折價券</p>
+            </div>
+            <form onsubmit="handleLineRegister(event)" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                    <label class="form-label">您的稱呼 / LINE 暱稱 *</label>
+                    <input type="text" id="crm-name" required placeholder="例如：陳先生 / Alice" class="form-input">
+                </div>
+                <div>
+                    <label class="form-label">手機號碼（宅配與集點查詢用）*</label>
+                    <input type="tel" id="crm-phone" required placeholder="0912-345-678" class="form-input">
+                </div>
+                <div>
+                    <label class="form-label">最喜歡的茶葉風味標籤</label>
+                    <select id="crm-pref" class="form-input">
+                        <option value="[偏好-清香型] 高山清香烏龍">[偏好-清香型] 阿里山/梨山清香烏龍</option>
+                        <option value="[偏好-熟香型] 焙火喉韻烏龍">[偏好-熟香型] 焙火喉韻烏龍</option>
+                        <option value="[偏好-花果蜜香] 紅茶/東方美人">[偏好-花果蜜香] 蜜香紅茶 / 東方美人</option>
+                        <option value="[企業-福委採購] 企業禮盒/批發需求">[企業-福委採購] 企業禮盒 / 批發採購</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-line-solid">確認綁定並領取 $50 優惠券</button>
+            </form>
+            <div id="crm-card-result" class="hidden" style="margin-top:16px;padding:14px;border-radius:16px;background:var(--tea-light);text-align:center;">
+                <div style="font-size:0.78rem;font-weight:700;color:var(--tea-primary);margin-bottom:4px;">🎉 綁定成功！已建立專屬茶友標籤</div>
+                <div id="crm-card-detail" style="font-size:0.86rem;font-weight:700;color:var(--tea-dark);"></div>
+                <div style="margin-top:8px;display:inline-block;padding:4px 12px;background:var(--tea-gold);color:#fff;font-size:0.78rem;font-family:monospace;border-radius:8px;">優惠代碼：FANGLIN50</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 側邊選茶清單抽屜 -->
+    <div id="cart-drawer" class="drawer-backdrop hidden">
+        <div class="drawer-panel">
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border-soft);margin-bottom:14px;">
+                    <h3 class="serif-title" style="font-size:1.2rem;font-weight:800;color:var(--tea-dark);">我的選茶清單</h3>
+                    <button onclick="toggleCartDrawer()" style="width:32px;height:32px;border-radius:50%;background:#F1F4F4;font-weight:700;">✕</button>
+                </div>
+                <div id="cart-items" style="display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-soft);padding-top:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+                    <span style="font-size:0.82rem;color:var(--text-muted);">小計金額（滿 $2,000 免運）</span>
+                    <span id="cart-total" class="serif-title" style="font-size:1.25rem;font-weight:800;color:var(--tea-primary);">NT$ 0</span>
+                </div>
+                <button onclick="checkoutViaLine()" class="btn-primary-lg" style="border-radius:14px;">一鍵複製訂單明細並透過 LINE 結帳</button>
+                <p style="font-size:0.72rem;text-align:center;color:var(--text-muted);margin-top:8px;">支援 7-11 賣貨便超取付款 / 宅配貨到付款 / 鶯歌門市自取</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-banner hidden"></div>
+
+    <script>
+        // 1. 飄落茶葉粒子
+        (function initLeaves() {
+            var container = document.getElementById('leaf-container');
+            for (var i = 0; i < 8; i++) {
+                var leaf = document.createElement('div');
+                leaf.className = 'tea-leaf-particle';
+                leaf.style.left = (Math.random() * 92) + 'vw';
+                leaf.style.animationDuration = (15 + Math.random() * 12) + 's';
+                leaf.style.animationDelay = (Math.random() * 10) + 's';
+                var size = 14 + Math.random() * 10;
+                leaf.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="#1F5E5B" fill-opacity="0.25"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>';
+                container.appendChild(leaf);
+            }
+        })();
+
+        // 2. 高山茶品資料庫
+        var teaProducts = [
+            {
+                id: 'dayuling-103k',
+                name: '大禹嶺高冷手採烏龍',
+                region: '大禹嶺',
+                subRegion: '合歡山系高冷茶區',
+                altitude: '2,350m',
+                cultivar: '青心烏龍',
+                roast: '清香型（無烘焙）',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 1800,
+                badge: '稀有高冷',
+                aroma: '冷冽蘭花香、高山果膠甜韻',
+                desc: '生長於海拔兩千三百公尺以上之高冷茶園，終年雲霧低溫，茶菁肥厚柔軟。茶湯蜜綠金黃、飽滿滑順，冷冽花香入喉即化，回甘極為持久。',
+                stats: { aroma: 95, sweet: 98, body: 92, roastLevel: 10 }
+            },
+            {
+                id: 'lishan-huagang',
+                name: '梨山華崗高山烏龍',
+                region: '梨山',
+                subRegion: '梨山華崗 / 福壽山茶區',
+                altitude: '2,100m',
+                cultivar: '青心烏龍',
+                roast: '清香型（無烘焙）',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 1350,
+                badge: '店長嚴選',
+                aroma: '清揚高冷花果香、鮮爽甘醇',
+                desc: '梨山高海拔代表茶區，日夜溫差造就極高果膠質。茶湯清澈明亮、滋味清醇鮮爽，帶細膩梨果清香，適合商務贈禮與資深茶友。',
+                stats: { aroma: 92, sweet: 94, body: 88, roastLevel: 10 }
+            },
+            {
+                id: 'shanlinxi-longfeng',
+                name: '杉林溪龍鳳峽高山茶',
+                region: '杉林溪',
+                subRegion: '杉林溪龍鳳峽小產區',
+                altitude: '1,750m',
+                cultivar: '青心烏龍',
+                roast: '清香型（無烘焙）',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 950,
+                badge: '山頭氣足',
+                aroma: '冷冽杉林氣息、清雅幽蘭香',
+                desc: '終年雲霧竹林環繞的龍鳳峽茶區，茶湯散發獨特的冷冽山林韻味，層次豐富、耐泡度極佳，是許多老茶客日常必備的口糧首選。',
+                stats: { aroma: 90, sweet: 88, body: 86, roastLevel: 15 }
+            },
+            {
+                id: 'shanlinxi-roasted',
+                name: '杉林溪炭韻熟香烏龍',
+                region: '杉林溪',
+                subRegion: '杉林溪羊仔灣茶區',
+                altitude: '1,500m',
+                cultivar: '青心烏龍',
+                roast: '熟香型（中焙火）',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 880,
+                badge: '溫潤不傷胃',
+                aroma: '焙火堅果香、焦糖熟果韻',
+                desc: '嚴選杉林溪高山茶菁，經老師傅慢火細焙。茶湯呈琥珀金黃，滋味醇厚溫潤、不刺激腸胃，最適合餐後解膩或喜愛濃郁喉韻的長輩。',
+                stats: { aroma: 85, sweet: 86, body: 95, roastLevel: 70 }
+            },
+            {
+                id: 'alishan-zhulu',
+                name: '阿里山石棹珠露烏龍',
+                region: '阿里山',
+                subRegion: '阿里山石棹 / 樟樹湖',
+                altitude: '1,400m',
+                cultivar: '青心烏龍',
+                roast: '清香型（無烘焙）',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 780,
+                badge: '經典入門',
+                aroma: '清雅玉蘭花香、圓潤生津',
+                desc: '阿里山代表名茶，茶葉緊結翠綠。湯色蜜綠透亮，花香親切高雅、入口圓潤柔順且回甘迅速，送禮自飲皆宜。',
+                stats: { aroma: 89, sweet: 90, body: 82, roastLevel: 10 }
+            },
+            {
+                id: 'alishan-jinxuan',
+                name: '阿里山高山奶香金萱',
+                region: '阿里山',
+                subRegion: '阿里山隙頂茶區',
+                altitude: '1,250m',
+                cultivar: '臺茶12號（金萱）',
+                roast: '輕焙火',
+                spec: '150g (四兩) / 真空罐裝',
+                price: 650,
+                badge: '冷泡首選',
+                aroma: '天然淡雅奶香、清甜桂花韻',
+                desc: '正宗阿里山高海拔手採金萱，絕無人工香精。熱泡散發自然淡雅乳香與花香，冷泡更是甘甜零苦澀，深受年輕族群與女性茶友喜愛。',
+                stats: { aroma: 88, sweet: 92, body: 78, roastLevel: 25 }
+            },
+            {
+                id: 'oriental-beauty',
+                name: '北部小綠葉蟬東方美人',
+                region: '特色名茶',
+                subRegion: '新竹北埔 / 桃園龍潭茶區',
+                altitude: '450m',
+                cultivar: '青心大冇',
+                roast: '全發酵 / 重發酵',
+                spec: '75g (二兩) / 精緻罐裝',
+                price: 920,
+                badge: '天然蜜果香',
+                aroma: '熟果蜜糖香、白毫琥珀茶湯',
+                desc: '堅持無農藥友善耕作，經小綠葉蟬著涎吸食嫩芽，呈現白、綠、黃、紅、褐五色相間，茶湯琥珀明亮，自帶天然熟成水蜜桃與蜂蜜甜香。',
+                stats: { aroma: 96, sweet: 95, body: 84, roastLevel: 40 }
+            },
+            {
+                id: 'gift-blindbox',
+                name: '鶯歌老街限定・高山茶風味盲盒',
+                region: '特色名茶',
+                subRegion: '四大高山產區綜合體驗組',
+                altitude: '1,000m - 2,350m',
+                cultivar: '青心烏龍 / 金萱 / 紅玉',
+                roast: '清香型（無烘焙）',
+                spec: '15g × 6款高山茶包禮盒',
+                price: 450,
+                badge: '伴手禮熱銷',
+                aroma: '一次品嚐台灣四大山頭風味',
+                desc: '專為老街旅客與福委會小資贈禮設計！精選大禹嶺、梨山、杉林溪、阿里山等六款特色茶品，輕鬆體驗不同海拔的山頭氣韻。',
+                stats: { aroma: 90, sweet: 90, body: 85, roastLevel: 20 }
+            }
+        ];
+
+        var currentRegion = 'all';
+        var currentRoast = 'all';
+        var cart = [];
+
+        function renderProducts() {
+            var grid = document.getElementById('tea-grid');
+            var filtered = teaProducts.filter(function(p) {
+                var matchRegion = currentRegion === 'all' || p.region === currentRegion;
+                var matchRoast = currentRoast === 'all' || p.roast === currentRoast;
+                return matchRegion && matchRoast;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="text-align:center;padding:36px;color:var(--text-muted);grid-column:1/-1;">目前篩選條件下無符合茶品，請嘗試切換其他產區或烘焙度。</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(function(p) {
+                return '<div class="tea-card">' +
+                    '<div>' +
+                        '<div class="tea-card-banner">' +
+                            '<div class="tea-card-top-row">' +
+                                '<span class="tea-badge">' + p.badge + '</span>' +
+                                '<span>海拔 ' + p.altitude + '</span>' +
+                            '</div>' +
+                            '<div>' +
+                                '<div class="tea-subregion">' + p.subRegion + '</div>' +
+                                '<h3 class="serif-title tea-name">' + p.name + '</h3>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="tea-card-body">' +
+                            '<div class="tea-tags">' +
+                                '<span class="tea-tag-chip">' + p.cultivar + '</span>' +
+                                '<span class="tea-tag-chip" style="color:var(--tea-earth);">' + p.roast + '</span>' +
+                            '</div>' +
+                            '<p class="tea-desc">' + p.desc + '</p>' +
+                            '<div class="tea-aroma">✦ 風味：' + p.aroma + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="tea-card-footer">' +
+                        '<div class="tea-price-row">' +
+                            '<span class="tea-spec">' + p.spec + '</span>' +
+                            '<span class="serif-title tea-price">NT$ ' + p.price.toLocaleString() + '</span>' +
+                        '</div>' +
+                        '<div class="tea-btn-row">' +
+                            '<button onclick="openProductModal(\'' + p.id + '\')" class="btn-card-outline">茶葉履歷</button>' +
+                            '<button onclick="addToCart(\'' + p.id + '\')" class="btn-card-solid">+ 加入選茶</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function setFilter(type, value) {
+            if (type === 'region') {
+                currentRegion = value;
+                var btns = document.querySelectorAll('.filter-btn-region');
+                for (var i = 0; i < btns.length; i++) {
+                    if (btns[i].getAttribute('data-filter') === value) {
+                        btns[i].classList.add('active');
+                    } else {
+                        btns[i].classList.remove('active');
+                    }
+                }
+            } else if (type === 'roast') {
+                currentRoast = value;
+            }
+            renderProducts();
+        }
+
+        function renderStatBar(label, val) {
+            return '<div style="margin-bottom:10px;">' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">' +
+                    '<span>' + label + '</span><span>' + val + '%</span>' +
+                '</div>' +
+                '<div style="width:100%;height:7px;background:#E2E8E7;border-radius:999px;overflow:hidden;">' +
+                    '<div style="height:100%;background:var(--tea-primary);width:' + val + '%;"></div>' +
+                '</div>' +
+            '</div>';
+        }
+
+        function openProductModal(id) {
+            var p = teaProducts.find(function(item) { return item.id === id; });
+            if (!p) return;
+            var modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML =
+                '<span class="altitude-badge">' + p.region + ' · 海拔 ' + p.altitude + '</span>' +
+                '<h3 class="serif-title" style="font-size:1.45rem;font-weight:800;color:var(--tea-dark);margin-top:8px;">' + p.name + '</h3>' +
+                '<p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">' + p.subRegion + '｜品種：' + p.cultivar + '｜' + p.roast + '</p>' +
+                '<p style="font-size:0.88rem;color:var(--text-main);line-height:1.7;margin-top:12px;">' + p.desc + '</p>' +
+                '<div style="margin-top:16px;background:var(--tea-paper);padding:14px;border-radius:16px;">' +
+                    '<div style="font-size:0.8rem;font-weight:700;color:var(--tea-dark);margin-bottom:8px;">茶湯四維品評指標</div>' +
+                    renderStatBar('花果香氣', p.stats.aroma) +
+                    renderStatBar('回甘甜度', p.stats.sweet) +
+                    renderStatBar('茶湯醇厚度', p.stats.body) +
+                    renderStatBar('烘焙火候', p.stats.roastLevel) +
+                '</div>' +
+                '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">' +
+                    '<div>' +
+                        '<div style="font-size:0.75rem;color:var(--text-muted);">' + p.spec + '</div>' +
+                        '<div class="serif-title" style="font-size:1.35rem;font-weight:800;color:var(--tea-primary);">NT$ ' + p.price.toLocaleString() + '</div>' +
+                    '</div>' +
+                    '<button onclick="addToCart(\'' + p.id + '\'); closeProductModal();" style="padding:11px 22px;border-radius:999px;background:var(--tea-primary);color:#fff;font-size:0.88rem;font-weight:700;">加入選茶清單</button>' +
+                '</div>';
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // 3. 選茶清單
+        function addToCart(id) {
+            var product = teaProducts.find(function(p) { return p.id === id; });
+            var existing = cart.find(function(c) { return c.id === id; });
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, spec: product.spec, price: product.price, qty: 1 });
+            }
+            updateCartUI();
+            showToast('已加入「' + product.name + '」');
+        }
+
+        function changeQty(id, delta) {
+            var idx = cart.findIndex(function(c) { return c.id === id; });
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            var totalQty = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+            var totalAmount = cart.reduce(function(sum, item) { return sum + item.price * item.qty; }, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = 'NT$ ' + totalAmount.toLocaleString();
+
+            var container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--text-muted);font-size:0.86rem;">目前尚未挑選茶品，快去茶品目錄逛逛吧！</div>';
+                return;
+            }
+
+            container.innerHTML = cart.map(function(item) {
+                return '<div style="display:flex;justify-content:space-between;align-items:center;background:var(--tea-paper);padding:12px;border-radius:14px;border:1px solid var(--border-soft);">' +
+                    '<div>' +
+                        '<div style="font-weight:700;font-size:0.88rem;color:var(--tea-dark);">' + item.name + '</div>' +
+                        '<div style="font-size:0.75rem;color:var(--text-muted);">' + item.spec + ' · NT$ ' + item.price + '</div>' +
+                    '</div>' +
+                    '<div style="display:flex;align-items:center;gap:8px;">' +
+                        '<button onclick="changeQty(\'' + item.id + '\', -1)" style="width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #ccc;font-weight:700;">-</button>' +
+                        '<span style="font-size:0.86rem;font-weight:700;min-width:16px;text-align:center;">' + item.qty + '</span>' +
+                        '<button onclick="changeQty(\'' + item.id + '\', 1)" style="width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #ccc;font-weight:700;">+</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+        }
+
+        function checkoutViaLine() {
+            if (cart.length === 0) {
+                showToast('請先將喜愛的茶品加入清單');
+                return;
+            }
+            var lines = cart.map(function(c) {
+                return '• ' + c.name + ' (' + c.spec + ') x ' + c.qty + ' = $' + (c.price * c.qty);
+            });
+            var total = cart.reduce(function(s, c) { return s + c.price * c.qty; }, 0);
+            var summary = '【芳霖茶緣・線上選茶訂單】\n' + lines.join('\n') + '\n------------------\n總計金額：NT$ ' + total.toLocaleString() + '\n取貨方式：（請填寫 7-11賣貨便 / 宅配 / 鶯歌門市自取）';
+            copyToClipboard(summary);
+            showToast('訂單明細已複製！請貼至 LINE 官方帳號結帳');
+        }
+
+        // 4. 職人泡茶互動計時器
+        var brewConfigs = {
+            ball: {
+                temp: '95°C - 100°C',
+                ratio: '1g : 50ml',
+                infusionsCount: '5 - 7 泡',
+                tip: '💡 職人秘訣：第一泡溫潤泡（約5秒倒掉）可喚醒緊結的球形茶葉；第二泡起茶湯香氣最為奔放，每泡可依濃淡喜好遞增 10～15 秒。',
+                steps: [
+                    { label: '第 1 泡', sec: 50 },
+                    { label: '第 2 泡', sec: 40 },
+                    { label: '第 3 泡', sec: 55 },
+                    { label: '第 4 泡', sec: 70 }
+                ]
+            },
+            strip: {
+                temp: '85°C - 90°C',
+                ratio: '1g : 50ml',
+                infusionsCount: '4 - 5 泡',
+                tip: '💡 職人秘訣：條形茶葉（包種、東方美人、蜜香紅茶）舒展速度快，水溫不宜過高以免燙熟茶菁，首泡約 35～45 秒即可出湯。',
+                steps: [
+                    { label: '第 1 泡', sec: 40 },
+                    { label: '第 2 泡', sec: 35 },
+                    { label: '第 3 泡', sec: 50 },
+                    { label: '第 4 泡', sec: 65 }
+                ]
+            },
+            cold: {
+                temp: '常溫冷開水',
+                ratio: '1g : 100ml',
+                infusionsCount: '冷藏 6-8 小時',
+                tip: '💡 職人秘訣：600ml 冷水瓶投入約 6g 高山茶葉（或1包冷泡茶包），常溫靜置 1 小時後放入冰箱冷藏 6～8 小時，甘甜不苦澀。',
+                steps: [
+                    { label: '常溫靜置喚醒', sec: 1800 },
+                    { label: '辦公室快沖', sec: 300 }
+                ]
+            }
+        };
+
+        var currentBrewType = 'ball';
+        var selectedStepIndex = 0;
+        var timerSeconds = 50;
+        var timerInterval = null;
+
+        function selectBrewType(type) {
+            currentBrewType = type;
+            selectedStepIndex = 0;
+            var cfg = brewConfigs[type];
+
+            ['ball', 'strip', 'cold'].forEach(function(t) {
+                var btn = document.getElementById('brew-tab-' + t);
+                if (t === type) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            document.getElementById('spec-temp').textContent = cfg.temp;
+            document.getElementById('spec-ratio').textContent = cfg.ratio;
+            document.getElementById('spec-infusions').textContent = cfg.infusionsCount;
+            document.getElementById('spec-tip').textContent = cfg.tip;
+
+            renderInfusionButtons();
+            selectBrewStep(0);
+        }
+
+        function renderInfusionButtons() {
+            var cfg = brewConfigs[currentBrewType];
+            var container = document.getElementById('infusion-buttons');
+            container.innerHTML = cfg.steps.map(function(s, idx) {
+                return '<button onclick="selectBrewStep(' + idx + ')" class="infusion-btn ' + (idx === selectedStepIndex ? 'active' : '') + '">' + s.label + '</button>';
+            }).join('');
+        }
+
+        function selectBrewStep(idx) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            selectedStepIndex = idx;
+            var step = brewConfigs[currentBrewType].steps[idx];
+            timerSeconds = step.sec;
+            document.getElementById('timer-label').textContent = step.label + '建議時間';
+            document.getElementById('timer-status').textContent = '準備就緒';
+            document.getElementById('timer-start-btn').textContent = '開始計時';
+            updateTimerDisplay();
+            renderInfusionButtons();
+        }
+
+        function updateTimerDisplay() {
+            var mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            var secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = mins + ':' + secs;
+        }
+
+        function startBrewTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                document.getElementById('timer-start-btn').textContent = '繼續計時';
+                document.getElementById('timer-status').textContent = '已暫停';
+                return;
+            }
+            document.getElementById('timer-start-btn').textContent = '暫停';
+            document.getElementById('timer-status').textContent = '茶葉舒展萃取中...';
+            timerInterval = setInterval(function() {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    document.getElementById('timer-status').textContent = '🍵 時間到！請出湯品茗';
+                    document.getElementById('timer-start-btn').textContent = '重新計時';
+                    showToast('🍵 沖泡時間到！請倒出茶湯享用');
+                }
+            }, 1000);
+        }
+
+        function resetBrewTimer() {
+            selectBrewStep(selectedStepIndex);
+        }
+
+        // 5. 企業福委會 B2B 詢價單
+        function fillB2BPlan(planName) {
+            document.getElementById('b2b-plan').value = planName;
+            document.getElementById('b2b-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('已帶入方案至下方詢價單');
+        }
+
+        function handleB2BSubmit(e) {
+            e.preventDefault();
+            var company = document.getElementById('b2b-company').value;
+            var contact = document.getElementById('b2b-contact').value;
+            var phone = document.getElementById('b2b-phone').value;
+            var plan = document.getElementById('b2b-plan').value || '未指定方案';
+            var qty = document.getElementById('b2b-qty').value || '待討論';
+            var sample = document.getElementById('b2b-sample').value;
+            var note = document.getElementById('b2b-note').value || '無';
+
+            var text = '【芳霖茶緣｜企業福委會 / 大宗採購詢價單】\n' +
+                '• 單位名稱：' + company + '\n' +
+                '• 聯絡窗口：' + contact + '\n' +
+                '• 聯絡電話：' + phone + '\n' +
+                '• 預算方案：' + plan + '\n' +
+                '• 預估數量：' + qty + '\n' +
+                '• 試喝申請：' + sample + '\n' +
+                '• 備註需求：' + note;
+
+            document.getElementById('b2b-summary-text').textContent = text;
+            document.getElementById('b2b-result').classList.remove('hidden');
+            copyToClipboard(text);
+            showToast('企業詢價單已生成並複製！');
+        }
+
+        function copyB2BText() {
+            var text = document.getElementById('b2b-summary-text').textContent;
+            copyToClipboard(text);
+            showToast('已複製詢價內容');
+        }
+
+        // 6. LINE CRM 數位會員卡
+        function openLineModal() {
+            document.getElementById('line-modal').classList.remove('hidden');
+        }
+        function closeLineModal() {
+            document.getElementById('line-modal').classList.add('hidden');
+        }
+        function handleLineRegister(e) {
+            e.preventDefault();
+            var name = document.getElementById('crm-name').value;
+            var phone = document.getElementById('crm-phone').value;
+            var pref = document.getElementById('crm-pref').value;
+            document.getElementById('crm-card-detail').textContent = name + '（' + phone + '）｜標籤：' + pref;
+            document.getElementById('crm-card-result').classList.remove('hidden');
+            showToast('LINE 數位茶友卡建立成功！');
+        }
+
+        // 7. 手機版選單 & Toast
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            var toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function() {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 啟動初始化
+        renderProducts();
+        updateCartUI();
+        selectBrewType('ball');
+    </script>
+</body>
+</html>
